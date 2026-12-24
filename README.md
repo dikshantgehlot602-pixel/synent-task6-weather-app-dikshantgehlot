@@ -62,7 +62,7 @@ There is nothing to install. An internet connection is required.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/<your-username>/synent-task6-weather-app-dikshantgehlot.git
+   git clone https://github.com/dikshantgehlot602-pixel/synent-task6-weather-app-dikshantgehlot.git
    cd synent-task6-weather-app-dikshantgehlot
    ```
 2. Start a local server (recommended, because geolocation works reliably on `localhost`):
@@ -124,23 +124,18 @@ Tick each item after testing it yourself.
 
 Screenshots are not included yet. Capture the desktop dashboard, mobile dashboard and an error state, save them in a `screenshots/` folder and link them here.
 
-## Publishing to GitHub
+## GitHub repository
 
-Create an empty **public** repository named `synent-task6-weather-app-dikshantgehlot`, then run these from the project folder:
+The complete source code is available in this public repository:
+
+[WeatherNow – GitHub Repository](https://github.com/dikshantgehlot602-pixel/synent-task6-weather-app-dikshantgehlot)
+
+### Making future updates
+
+After making and testing changes locally, use:
 
 ```bash
-git init
-git add .gitignore
-git commit -m "Initial WeatherNow project structure"
-git add index.html css assets
-git commit -m "Create responsive HTML layout"
-git add js/weather-utils.js js/api.js
-git commit -m "Implement weather API integration"
-git add js/script.js
-git commit -m "Add loading states and error handling"
-git add README.md
-git commit -m "Complete forecast features and documentation"
-git branch -M main
-git remote add origin https://github.com/<your-username>/synent-task6-weather-app-dikshantgehlot.git
-git push -u origin main
-```
+git status
+git add .
+git commit -m "Describe your changes"
+git push
