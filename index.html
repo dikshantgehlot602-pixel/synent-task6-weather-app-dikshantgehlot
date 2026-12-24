@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WeatherNow: live weather and a 7-day forecast for cities worldwide, powered by Open-Meteo.">
+  <meta name="theme-color" content="#0b1b3a">
+  <title>WeatherNow | Live weather and 7-day forecast</title>
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="WeatherNow home">
+        <img src="assets/icons/logo.svg" alt="" width="46" height="46">
+        <span>
+          <span class="brand-name">WeatherNow</span>
+          <span class="brand-tagline">Your sky, right now.</span>
+        </span>
+      </a>
+
+      <div class="search-area">
+        <form id="search-form" class="search-form" role="search" novalidate>
+          <label for="city-input" class="visually-hidden">City name</label>
+          <input id="city-input" type="search" placeholder="Search for a city" maxlength="100" autocomplete="off" aria-describedby="input-error">
+          <button id="search-button" type="submit" class="button button-primary">Search</button>
+          <button id="location-button" type="button" class="button button-ghost" aria-label="Use my current location" title="Use my current location" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
+            <span class="location-text">My location</span>
+          </button>
+        </form>
+        <p id="input-error" class="input-error" role="alert" hidden></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <noscript><p class="notice">WeatherNow needs JavaScript to load weather data. Please enable it and reload.</p></noscript>
+
+    <p id="offline-banner" class="notice" role="status" hidden>You are offline. Reconnect to get live weather.</p>
+
+    <section id="suggestions" class="card suggestions" aria-labelledby="suggestions-title" hidden>
+      <div class="section-head">
+        <h2 id="suggestions-title">Which city did you mean?</h2>
+        <button id="suggestions-close" type="button" class="button button-light">Close</button>
+      </div>
+      <ul id="suggestions-list" class="suggestions-list"></ul>
+    </section>
+
+    <section id="welcome" class="card state-panel">
+      <img src="assets/icons/partly-cloudy-day.svg" alt="" width="110" height="110">
+      <h1>Check the weather anywhere</h1>
+      <p>Search for a city to see current conditions and the 7-day forecast.</p>
+      <div class="quick-cities" aria-label="Quick searches">
+        <button type="button" class="button button-light" data-city="Jaipur">Jaipur</button>
+        <button type="button" class="button button-light" data-city="Delhi">Delhi</button>
+        <button type="button" class="button button-light" data-city="Mumbai">Mumbai</button>
+        <button type="button" class="button button-light" data-city="London">London</button>
+      </div>
+    </section>
+
+    <section id="loading" class="loading" role="status" aria-live="polite" hidden>
+      <div class="loading-label">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loading-message">Loading…</span>
+      </div>
+      <div class="skeleton skeleton-hero" aria-hidden="true"></div>
+      <div class="skeleton-grid" aria-hidden="true">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </section>
+
+    <section id="error" class="card state-panel error-panel" role="alert" hidden>
+      <div class="error-mark" aria-hidden="true">!</div>
+      <h2 id="error-title">Something went wrong</h2>
+      <p id="error-message"></p>
+      <button id="retry-button" type="button" class="button button-primary">Try again</button>
+    </section>
+
+    <div id="dashboard" class="dashboard" hidden>
+      <div class="overview">
+        <section class="current" id="current" aria-labelledby="city-name">
+          <div>
+            <h1 id="city-name" tabindex="-1"></h1>
+            <p id="city-region" class="current-region"></p>
+            <p class="current-time"><time id="local-time"></time></p>
+          </div>
+          <div class="current-main">
+            <img id="current-icon" src="assets/icons/unknown.svg" alt="" width="150" height="150">
+            <div>
+              <p class="current-temp"><span id="current-temp"></span></p>
+              <p id="current-condition" class="current-condition"></p>
+            </div>
+          </div>
+          <dl class="current-summary">
+            <div><dt>Feels like</dt><dd id="feels-like"></dd></div>
+            <div><dt>Today's high</dt><dd id="today-high"></dd></div>
+            <div><dt>Today's low</dt><dd id="today-low"></dd></div>
+          </dl>
+          <p id="updated-at" class="updated-at"></p>
+        </section>
+
+        <section class="card sun-card" aria-labelledby="sun-title">
+          <h2 id="sun-title">Sunrise &amp; sunset</h2>
+          <svg class="sun-arc" viewBox="0 0 200 100" aria-hidden="true">
+            <path d="M20 85a80 80 0 0 1 160 0" class="arc"/>
+            <path d="M5 85h190" class="horizon"/>
+            <circle cx="100" cy="42" r="17" class="sun"/>
+          </svg>
+          <dl class="sun-times">
+            <div><dt>Sunrise</dt><dd id="sunrise"></dd></div>
+            <div><dt>Sunset</dt><dd id="sunset"></dd></div>
+          </dl>
+          <p id="timezone" class="muted"></p>
+        </section>
+      </div>
+
+      <section aria-labelledby="details-title">
+        <h2 id="details-title" class="section-title">Weather details</h2>
+        <div class="details-grid">
+          <article class="card detail">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></svg>Humidity</h3>
+            <p id="humidity" class="detail-value"></p>
+            <p class="muted">Relative, at 2 m</p>
+          </article>
+          <article class="card detail">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg>Wind speed</h3>
+            <p id="wind-speed" class="detail-value"></p>
+            <p class="muted">At 10 m</p>
+          </article>
+          <article class="card detail">
+            <h3><svg id="wind-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 18-7-4-7 4z"/></svg>Wind direction</h3>
+            <p id="wind-direction" class="detail-value"></p>
+            <p id="wind-note" class="muted"></p>
+          </article>
+          <article class="card detail">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/></svg>Pressure</h3>
+            <p id="pressure" class="detail-value"></p>
+            <p class="muted">Mean sea level</p>
+          </article>
+          <article class="card detail">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Visibility</h3>
+            <p id="visibility" class="detail-value"></p>
+            <p class="muted">Horizontal distance</p>
+          </article>
+          <article class="card detail">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.500 3.500 0 0 0 1 7z"/></svg>Cloud cover</h3>
+            <p id="cloud-cover" class="detail-value"></p>
+            <p class="muted">Share of sky</p>
+          </article>
+          <article class="card detail">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></svg>UV index</h3>
+            <p id="uv-index" class="detail-value"></p>
+            <p id="uv-note" class="muted"></p>
+          </article>
+          <article class="card detail">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0zM12 12v6a2 2 0 0 0 4 0"/></svg>Precipitation chance</h3>
+            <p id="rain-chance" class="detail-value"></p>
+            <p id="rain-note" class="muted"></p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="forecast-title">
+        <h2 id="forecast-title" class="section-title">7-day forecast</h2>
+        <ol id="forecast-list" class="forecast-grid"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0). City search uses <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> data.</p>
+      <p>Synent Technologies · Web Development Internship · Task 6</p>
+    </div>
+  </footer>
+
+  <script src="js/weather-utils.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
