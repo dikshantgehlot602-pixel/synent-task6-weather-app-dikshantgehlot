@@ -1,7 +1,3 @@
-/**
- * Open-Meteo requests and response validation (no DOM access).
- * Docs: https://open-meteo.com/en/docs
- */
 (() => {
   "use strict";
 
