@@ -916,3 +916,395 @@ svg {
     padding: 16px;
   }
 }
+
+
+/* ===== Professional Responsive Refinements ===== */
+
+/* Tablet and smaller laptops */
+@media (max-width: 1000px) {
+  .container {
+    width: min(100% - 40px, 900px);
+  }
+
+  .header-inner {
+    gap: 20px;
+  }
+
+  .search-area {
+    max-width: none;
+  }
+
+  .details-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .overview {
+    gap: 16px;
+  }
+
+  .sun-card {
+    min-height: 260px;
+  }
+}
+
+/* Tablets and mobile */
+@media (max-width: 720px) {
+  main {
+    padding-block: 24px;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding-block: 18px;
+  }
+
+  .brand {
+    align-self: flex-start;
+  }
+
+  .search-area {
+    width: 100%;
+    flex: none;
+  }
+
+  .search-form {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .search-form input {
+    min-width: 0;
+  }
+
+  .search-form .button {
+    padding-inline: 16px;
+  }
+
+  .dashboard {
+    gap: 26px;
+  }
+
+  .current {
+    padding: 26px;
+    gap: 20px;
+  }
+
+  .current-main {
+    justify-content: flex-start;
+  }
+
+  .current-summary {
+    gap: 8px;
+  }
+
+  .current-summary div {
+    padding: 12px 10px;
+  }
+
+  .current-summary dt {
+    font-size: 0.75rem;
+  }
+
+  .current-summary dd {
+    font-size: 1.15rem;
+  }
+
+  .details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .card.detail {
+    min-width: 0;
+  }
+
+  .forecast-grid {
+    gap: 10px;
+  }
+
+  .forecast-card {
+    min-width: 0;
+    border-radius: 16px;
+  }
+
+  .site-footer {
+    padding: 20px 12px;
+    line-height: 1.7;
+  }
+
+  .site-footer p+p {
+    margin-top: 5px;
+  }
+}
+
+/* Standard mobile phones */
+@media (max-width: 480px) {
+  main {
+    padding-block: 20px;
+  }
+
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .header-inner {
+    padding-block: 16px;
+    gap: 16px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-name {
+    font-size: 1.25rem;
+  }
+
+  .brand-tagline {
+    font-size: 0.78rem;
+  }
+
+  .search-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 9px;
+  }
+
+  .search-form input {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .search-form .button-primary {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .search-form .button-ghost {
+    grid-column: 2;
+    min-width: 54px;
+    padding-inline: 15px;
+  }
+
+  .location-text {
+    display: none;
+  }
+
+  .state-panel {
+    margin-block: 20px;
+    padding: 32px 18px;
+  }
+
+  .state-panel img {
+    width: 88px;
+    height: 88px;
+  }
+
+  .quick-cities {
+    gap: 8px;
+  }
+
+  .quick-cities .button {
+    min-height: 40px;
+    padding-inline: 14px;
+    font-size: 0.875rem;
+  }
+
+  .suggestions {
+    padding: 18px;
+  }
+
+  .suggestions-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .current {
+    padding: 22px 17px;
+    border-radius: 22px;
+    gap: 20px;
+  }
+
+  .current h1 {
+    font-size: 1.8rem;
+  }
+
+  .current-main {
+    gap: 10px;
+  }
+
+  .current-main img {
+    width: 94px;
+    height: 94px;
+  }
+
+  .current-temp {
+    font-size: clamp(3rem, 14vw, 4.2rem);
+  }
+
+  .current-condition {
+    font-size: 1rem;
+  }
+
+  .current-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .current-summary div {
+    padding: 10px 7px;
+    border-radius: 11px;
+  }
+
+  .current-summary dt {
+    font-size: 0.68rem;
+  }
+
+  .current-summary dd {
+    font-size: 1rem;
+  }
+
+  .sun-card {
+    padding: 20px 16px;
+  }
+
+  .details-grid {
+    gap: 10px;
+  }
+
+  .card.detail {
+    padding: 15px 12px;
+  }
+
+  .detail h3 {
+    gap: 6px;
+    font-size: 0.8rem;
+  }
+
+  .detail h3 svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .detail-value {
+    font-size: 1.3rem;
+  }
+
+  .forecast-card {
+    padding: 13px 12px;
+  }
+
+  .forecast-temps {
+    gap: 6px;
+    font-size: 1rem;
+  }
+
+  .error-panel {
+    padding: 30px 16px;
+  }
+
+  .site-footer {
+    font-size: 0.78rem;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 360px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .header-inner {
+    gap: 14px;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+  }
+
+  .search-form {
+    gap: 7px;
+  }
+
+  .search-form .button {
+    padding-inline: 12px;
+    font-size: 0.9rem;
+  }
+
+  .current {
+    padding: 19px 13px;
+  }
+
+  .current-main {
+    gap: 6px;
+  }
+
+  .current-main img {
+    width: 82px;
+    height: 82px;
+  }
+
+  .current-temp {
+    font-size: 2.9rem;
+  }
+
+  .current-summary dt {
+    font-size: 0.64rem;
+  }
+
+  .current-summary dd {
+    font-size: 0.9rem;
+  }
+
+  .card.detail {
+    padding: 13px 10px;
+  }
+
+  .detail h3 {
+    font-size: 0.75rem;
+  }
+
+  .detail-value {
+    font-size: 1.2rem;
+  }
+
+  .forecast-card {
+    grid-template-columns: minmax(0, 1fr) 38px auto;
+    column-gap: 7px;
+    padding-inline: 10px;
+  }
+}
+
+/* Prevent accidental horizontal overflow */
+html,
+body {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.dashboard,
+.overview,
+.details-grid,
+.forecast-grid,
+.search-area {
+  min-width: 0;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .forecast-card:hover {
+    transform: none;
+  }
+}
